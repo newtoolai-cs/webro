@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obține cadouri live</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #f5f5f5;
+        }
+
+        /* ===== SECTION 1: TikTok Gift Popup (Black Menu Background) ===== */
+        .section-gifts {
+            background: #000000;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .gift-card {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 100%;
+            padding: 40px 24px 24px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .gift-icon {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+
+        .gift-box {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .gift-box-body {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 70px;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .gift-box-body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 100%;
+            background: linear-gradient(135deg, #e91e63, #c2185b);
+        }
+
+        .gift-box-lid {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-15deg);
+            width: 110px;
+            height: 20px;
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+            border-radius: 4px;
+            transform-origin: right bottom;
+        }
+
+        .gift-box-lid::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 16px;
+            border: 3px solid #e91e63;
+            border-bottom: none;
+            border-radius: 12px 12px 0 0;
+        }
+
+        /* Coins */
+        .coins {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 80px;
+        }
+
+        .coin {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, #ffd700, #ffb300);
+            border-radius: 50%;
+            border: 2px solid #ff8f00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #e65100;
+            font-weight: bold;
+            animation: floatCoin 2s ease-in-out infinite;
+        }
+
+        .coin::after {
+            content: '♪';
+            font-size: 9px;
+        }
+
+        .coin:nth-child(1) { left: 10px; top: 0; animation-delay: 0s; }
+        .coin:nth-child(2) { left: 50px; top: -10px; animation-delay: 0.3s; }
+        .coin:nth-child(3) { left: 90px; top: 5px; animation-delay: 0.6s; }
+        .coin:nth-child(4) { left: 30px; top: 30px; animation-delay: 0.9s; }
+        .coin:nth-child(5) { left: 70px; top: 25px; animation-delay: 1.2s; }
+        .coin:nth-child(6) { left: 0; top: 50px; animation-delay: 0.4s; }
+        .coin:nth-child(7) { left: 100px; top: 45px; animation-delay: 0.7s; }
+
+        @keyframes floatCoin {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Confetti */
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            animation: confettiFall 3s ease-in-out infinite;
+        }
+
+        .confetti-piece.square { border-radius: 2px; }
+        .confetti-piece.ribbon-shape {
+            width: 4px;
+            height: 16px;
+            border-radius: 2px;
+        }
+
+        .confetti-piece:nth-child(8) { left: 5%; top: 10%; background: #e91e63; animation-delay: 0.2s; }
+        .confetti-piece:nth-child(9) { left: 15%; top: 30%; background: #ffd700; animation-delay: 0.5s; }
+        .confetti-piece:nth-child(10) { left: 80%; top: 15%; background: #e91e63; animation-delay: 0.8s; }
+        .confetti-piece:nth-child(11) { left: 90%; top: 40%; background: #ffd700; animation-delay: 1.1s; }
+        .confetti-piece:nth-child(12) { left: 40%; top: 5%; background: #e91e63; animation-delay: 0.3s; }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(20px) rotate(360deg); opacity: 0.3; }
+        }
+
+        .gift-card h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #161823;
+            margin-bottom: 12px;
+        }
+
+        .gift-card p {
+            font-size: 14px;
+            color: #161823;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: #e8e8e8;
+            margin: 16px 0;
+        }
+
+        .terms {
+            font-size: 12px;
+            color: #8a8b91;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .terms a {
+            color: #161823;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-ok {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #fe2c55, #ff0050);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-ok:hover {
+            opacity: 0.9;
+        }
+
+        /* ===== SECTION 2: Email/Money Section (Pink Tones) ===== */
+        .section-email {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff6b9d, #e91e8c, #d81b80, #c2185b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-email::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.08) 0%, transparent 70%);
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .email-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .envelope-icon {
+            width: 120px;
+            height: 90px;
+            margin: 0 auto 30px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+            animation: bounceEnvelope 2s ease-in-out infinite;
+        }
+
+        .envelope-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .envelope-icon.clicked {
+            animation: envelopeShake 0.4s ease-in-out;
+        }
+
+        @keyframes envelopeShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-8deg) scale(1.1); }
+            40% { transform: rotate(8deg) scale(1.15); }
+            60% { transform: rotate(-5deg) scale(1.1); }
+            80% { transform: rotate(3deg) scale(1.05); }
+        }
+
+        /* Flying coins from envelope */
+        .flying-coin {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffe066, #ffd700, #ffb300);
+            border: 2.5px solid #e6a800;
+            box-shadow: 0 2px 8px rgba(255,179,0,0.5), inset 0 -2px 4px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: #b8860b;
+            font-weight: 900;
+            z-index: 100;
+            pointer-events: none;
+            animation: coinBurst var(--duration, 1s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        .flying-coin::after {
+            content: '$';
+        }
+
+        @keyframes coinBurst {
+            0% {
+                transform: translate(0, 0) scale(0.3) rotate(0deg);
+                opacity: 1;
+            }
+            20% {
+                transform: translate(var(--tx, 50px), var(--ty, -80px)) scale(1.2) rotate(90deg);
+                opacity: 1;
+            }
+            60% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx-end, 100px), var(--ty-end, 150px)) scale(0.4) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes bounceEnvelope {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .envelope-body {
+            position: absolute;
+            bottom: 0;
+            width: 120px;
+            height: 70px;
+            background: linear-gradient(145deg, #d4e5d4, #c8d8c8);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-top: 40px solid #e88;
+        }
+
+        .envelope-inner {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 50px solid rgba(0,0,0,0.15);
+        }
+
+        .click-hand {
+            position: absolute;
+            top: -10px;
+            right: -20px;
+            font-size: 40px;
+            animation: clickAnim 1.5s ease-in-out infinite;
+        }
+
+        @keyframes clickAnim {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(-10deg) scale(0.9); }
+        }
+
+        .click-sparks {
+            position: absolute;
+            top: -15px;
+            right: -5px;
+            color: #ff69b4;
+            font-size: 14px;
+            animation: sparkle 1s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.3); }
+        }
+
+        .email-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .email-subtitle {
+            font-size: 16px;
+            color: rgba(255,255,255,0.9);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn-start {
+            display: inline-block;
+            padding: 16px 48px;
+            background: #ffffff;
+            color: #e91e63;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            text-decoration: none;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Money floating elements */
+        .money-float {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.3;
+            animation: floatMoney 6s ease-in-out infinite;
+        }
+
+        .money-float:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .money-float:nth-child(2) { top: 20%; right: 8%; animation-delay: 1s; }
+        .money-float:nth-child(3) { bottom: 25%; left: 10%; animation-delay: 2s; }
+        .money-float:nth-child(4) { bottom: 15%; right: 5%; animation-delay: 3s; }
+        .money-float:nth-child(5) { top: 50%; left: 3%; animation-delay: 1.5s; }
+        .money-float:nth-child(6) { top: 40%; right: 3%; animation-delay: 2.5s; }
+
+        @keyframes floatMoney {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            75% { transform: translateY(10px) rotate(-5deg); }
+        }
+
+        /* Keyboard visual */
+        .keyboard-hint {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 200px;
+            height: 80px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px;
+        }
+
+        .key {
+            width: 28px;
+            height: 28px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 11px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Section 1: TikTok Get Live Gifts (Black background) -->
+    <section class="section-gifts">
+        <div class="gift-card">
+            <div class="gift-icon">
+                <!-- Coins -->
+                <div class="coins">
+                    <div class="coin"></div>
+                    <div class="coin"></div>
+                    <div class="coin"></div>
+                    <div class="coin"></div>
+                    <div class="coin"></div>
+                    <div class="coin"></div>
+                    <div class="coin"></div>
+                </div>
+                <!-- Confetti -->
+                <div class="confetti-piece square"></div>
+                <div class="confetti-piece ribbon-shape"></div>
+                <div class="confetti-piece square"></div>
+                <!-- Gift box -->
+                <div class="gift-box">
+                    <div class="gift-box-body"></div>
+                    <div class="gift-box-lid"></div>
+                </div>
+            </div>
+
+            <h1>Obține cadouri live</h1>
+            <p>Intră LIVE pentru a începe să primești cadouri de la spectatorii tăi și să fii finanțat prin conținutul tău.</p>
+
+            <div class="divider"></div>
+
+            <div class="terms">
+                Conturile eligibile trebuie să fie în regulă, să respecte
+                <a href="#">Regulile comunității</a>, să fie de acord cu
+                <a href="#">Termenii serviciului</a>,
+                <a href="#">Politica de confidențialitate</a> și
+                <a href="#">Politica de recompense</a>.
+            </div>
+
+            <button class="btn-ok" onclick="document.querySelector('.section-email').scrollIntoView({behavior:'smooth'})">OK</button>
+        </div>
+    </section>
+
+    <!-- Section 2: Email / Money (Pink tones) -->
+    <section class="section-email">
+        <!-- Floating money -->
+        <div class="money-float">💰</div>
+        <div class="money-float">💵</div>
+        <div class="money-float">💸</div>
+        <div class="money-float">💰</div>
+        <div class="money-float">💵</div>
+        <div class="money-float">💸</div>
+
+        <div class="email-content">
+            <div class="envelope-icon">
+                <div class="envelope-body">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-inner"></div>
+                </div>
+                <span class="click-hand">👆</span>
+                <span class="click-sparks">✨</span>
+            </div>
+
+            <div class="email-title">Începe călătoria</div>
+            <p class="email-subtitle">Apasă mai jos și începe să câștigi bani acum. Perfect pentru oricine caută venit extra.</p>
+
+            <a href="#" class="btn-start">Începe acum →</a>
+        </div>
+
+        <!-- Keyboard hint -->
+        <div class="keyboard-hint">
+            <div class="key">6</div>
+            <div class="key">7</div>
+            <div class="key">8</div>
+            <div class="key">Y</div>
+            <div class="key">U</div>
+            <div class="key">G</div>
+            <div class="key">H</div>
+        </div>
+    </section>
+
+    <script>
+        const envelope = document.querySelector('.envelope-icon');
+
+        envelope.addEventListener('click', function(e) {
+            // Shake animation
+            this.classList.remove('clicked');
+            void this.offsetWidth;
+            this.classList.add('clicked');
+
+            // Spawn coins
+            const rect = this.getBoundingClientRect();
+            const section = document.querySelector('.section-email');
+            const sRect = section.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2 - sRect.left;
+            const cy = rect.top + rect.height / 2 - sRect.top;
+
+            const count = 12 + Math.floor(Math.random() * 6);
+
+            for (let i = 0; i < count; i++) {
+                const coin = document.createElement('div');
+                coin.classList.add('flying-coin');
+
+                // Random directions — burst out then fall
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                const dist = 60 + Math.random() * 100;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist - 40;
+                const txEnd = tx * 1.8 + (Math.random() - 0.5) * 60;
+                const tyEnd = Math.abs(ty) + 120 + Math.random() * 150;
+                const duration = 0.8 + Math.random() * 0.6;
+
+                coin.style.left = cx + 'px';
+                coin.style.top = cy + 'px';
+                coin.style.setProperty('--tx', tx + 'px');
+                coin.style.setProperty('--ty', ty + 'px');
+                coin.style.setProperty('--tx-end', txEnd + 'px');
+                coin.style.setProperty('--ty-end', tyEnd + 'px');
+                coin.style.setProperty('--duration', duration + 's');
+                coin.style.animationDelay = (Math.random() * 0.15) + 's';
+
+                // Random coin symbols
+                const symbols = ['$', '€', '¢', '₿', '♪'];
+                const sym = symbols[Math.floor(Math.random() * symbols.length)];
+                coin.style.setProperty('--sym', '"' + sym + '"');
+                coin.textContent = '';
+                coin.setAttribute('data-sym', sym);
+
+                // Vary size
+                const size = 22 + Math.random() * 14;
+                coin.style.width = size + 'px';
+                coin.style.height = size + 'px';
+                coin.style.fontSize = (size * 0.45) + 'px';
+
+                section.appendChild(coin);
+
+                // Remove after animation
+                setTimeout(() => coin.remove(), duration * 1000 + 200);
+            }
+        });
+
+        // Override ::after with data attribute
+        const style = document.createElement('style');
+        style.textContent = '.flying-coin::after { content: attr(data-sym) !important; }';
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
